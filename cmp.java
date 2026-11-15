@@ -14,7 +14,7 @@ import static java.util.stream.Collectors.toMap;
 public class cmp {
     // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
     public static class Solution { 
-
+        // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
         // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
         // public int minQueenMoves(int[] a, int[] b) {
         //     if (a[0] == b[0] && a[1] == b[1]) return 0;
@@ -818,187 +818,331 @@ public class cmp {
         //     return r - (a[n-1] == b[n-1] ? 1 : 0);
         // }
 
-        // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
-        // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
-        // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，今天晚上掐这个破烂题目，用了九牛二虎之力。。。
-        // 590 / 1007 testcases passed
-        // 亲爱的表哥的活宝妹的脑袋，今天晚上已经傻掉了、、、亲爱的表哥的活宝妹，改天再写
-        // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
-        public long minCost(int n, String S, int[][] egs) {
-            g = new ArrayList [n]; this.n = n; s = S.toCharArray();
-            Arrays.setAll(g, z -> new ArrayList<>());
-            for (int [] e : egs) {
-                int u = e[0], v = e[1];
-                g[u].add(v);
-                g[v].add(u);
-            }
-            // 变【无向图】为（有向图）
-            dfs(0, -1);
-            // buildNodeTree 【有向树】: （预处理、动规所要用到的数据），如最长相连红路径 path 的节点个数等
-            Node r = buildNodeTree(0);
-            // 【TODO：】写个自定义类，每个节点纪录【此根节点：子树的大小，子树红节点的总个数】。
-            // 上面这步不难；但是笨宝妹，还没能想清楚：之后的【动规】：怎么才能遍历所有的可能性？？？
-// <<<<<<<<<<<<<<<<<<<< 或许，笨宝妹可以把这个破烂题目手指掐出来？？？
-            // // 【树型动规】：每个节点【0/1 红蓝】2 种可能性；
-            // // 目的：（红节点相连）
-            // 2 种实现方法：
-            //     1. 【增加：红节点个数】使红节点最终可连通
-            //     2. 【减少：红节点个数】使（所剩余的红节点）相连即可；不限于仅剩余1 个红节点，可以剩余更多红节点，只要它们是相连的
-            // 【动规、记忆数组】：
-            // long [][] f = new long [n][2]; // 【0: 蓝； 1: 红】
-            // long [] f = new long [n]; // 把蓝变红，连通的最小代价
-            // 【TODO：】核心考量点：
-            // f[i][0] 把红变蓝，但不是要变所有的，而只是变尽可能少的、使剩余（最长相连红节点）保持不动，以减少代价
-            //     f[i][0] 把红变蓝，比较好写，求【根树红节点的、总代价】 - 【某根节点红节点路径左右臂、最大代价】，就是把小代价零散红节点变蓝的总代价
-            // f[i][1] 把蓝变红，最小代价。dfs 时【自顶向下】根据父子节点红节点相关信息，决定某蓝节点是否变红，累加蓝变红的所有代价
-            // 上面两者取最小，就可以了。像是可以掐得出来的样子。。。
-            dfsBlue2Red(r, null);
-            // return Math.min(f[0][0], f[0][1]);
-            long minCost = ttRedCost - r.ll;
-            System.out.println("ttRedCost: " + ttRedCost + " " + "minCost: " + minCost + " " + "ttBlue2Red: " + ttBlue2Red);
-            System.out.println("r.ll: " + r.ll);
+//         // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+//         // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，今天晚上掐这个破烂题目，用了九牛二虎之力。。。
+//         // 590 / 1007 testcases passed
+//         // 亲爱的表哥的活宝妹的脑袋，今天晚上已经傻掉了、、、亲爱的表哥的活宝妹，改天再写
+//         // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+//         public long minCost(int n, String S, int[][] egs) {
+//             g = new ArrayList [n]; this.n = n; s = S.toCharArray();
+//             Arrays.setAll(g, z -> new ArrayList<>());
+//             for (int [] e : egs) {
+//                 int u = e[0], v = e[1];
+//                 g[u].add(v);
+//                 g[v].add(u);
+//             }
+//             // 变【无向图】为（有向图）
+//             dfs(0, -1);
+//             // buildNodeTree 【有向树】: （预处理、动规所要用到的数据），如最长相连红路径 path 的节点个数等
+//             Node r = buildNodeTree(0);
+//             // 【TODO：】写个自定义类，每个节点纪录【此根节点：子树的大小，子树红节点的总个数】。
+//             // 上面这步不难；但是笨宝妹，还没能想清楚：之后的【动规】：怎么才能遍历所有的可能性？？？
+// // <<<<<<<<<<<<<<<<<<<< 或许，笨宝妹可以把这个破烂题目手指掐出来？？？
+//             // // 【树型动规】：每个节点【0/1 红蓝】2 种可能性；
+//             // // 目的：（红节点相连）
+//             // 2 种实现方法：
+//             //     1. 【增加：红节点个数】使红节点最终可连通
+//             //     2. 【减少：红节点个数】使（所剩余的红节点）相连即可；不限于仅剩余1 个红节点，可以剩余更多红节点，只要它们是相连的
+//             // 【动规、记忆数组】：
+//             // long [][] f = new long [n][2]; // 【0: 蓝； 1: 红】
+//             // long [] f = new long [n]; // 把蓝变红，连通的最小代价
+//             // 【TODO：】核心考量点：
+//             // f[i][0] 把红变蓝，但不是要变所有的，而只是变尽可能少的、使剩余（最长相连红节点）保持不动，以减少代价
+//             //     f[i][0] 把红变蓝，比较好写，求【根树红节点的、总代价】 - 【某根节点红节点路径左右臂、最大代价】，就是把小代价零散红节点变蓝的总代价
+//             // f[i][1] 把蓝变红，最小代价。dfs 时【自顶向下】根据父子节点红节点相关信息，决定某蓝节点是否变红，累加蓝变红的所有代价
+//             // 上面两者取最小，就可以了。像是可以掐得出来的样子。。。
+//             dfsBlue2Red(r, null);
+//             // return Math.min(f[0][0], f[0][1]);
+//             long minCost = ttRedCost - r.ll;
+//             System.out.println("ttRedCost: " + ttRedCost + " " + "minCost: " + minCost + " " + "ttBlue2Red: " + ttBlue2Red);
+//             System.out.println("r.ll: " + r.ll);
+        //        return minCost <= ttBlue2Red ? minCost : ttBlue2Red;
+        //     }
+        //     List<Integer> [] g;
+        //     // Set<Integer> [] g;
+        //     int n; char [] s;
+        //     long ttRedCost, ttBlue2Red; // totalRedCost
+        //     void dfsBlue2Red(Node r, Node p) {
+        //         // // 【根节点0: (蓝节点，子节点全蓝) 或是（红节点：子节点红节点 cr>=1）】当前节点不用管
+        //         // if (p == null && (s[r.i] == 'B' && r.cr == 0 || s[r.i] == 'R' && r.cr > 0)
+        //         //     // 【非根节点：】
+        //         //     || s[r.i] == 'B'  
+        //         //     || s[p.i] == 'R' && )
+        //         // 当前蓝节点，且需要连通
+        //         if (s[r.i] == 'B' && (p == null && r.cr > 1
+        //                               || p != null && (s[p.i] == 'R' && r.cr > 0
+        //                                                || r.cr > 1))) {
+        //             s[r.i] = 'R';
+        //             ttBlue2Red += r.s;
+        //         }
+        //         for (int i = 0; i < r.n.length; i++)
+        //             dfsBlue2Red(r.n[i], r);
+        //         // else if (s[r.i] == 'R') {
+        //         // }
+        // // }
+        // public class Node {
+        //     // l: 包括本红节点的 longest continuous red path counts lsmallSec lbigFirstBigest ll: 不包括本节点的子树最长红路径长度
+        //     // 亲爱的表哥的活宝妹，还记得【有向树的、2 条最长次长路径、组合成的（树的最大走私跨度）吗】？？？
+        //     // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，这里的考量标准变了
+        //     // 不是【根节点、左右臂、最长次长】，而是【根节点。左右臂、最小代价、次小代价】。。。
+        //     // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，这里想反了
+        //     // 应该记：【根节点。左右臂、最大代价、次大代价】。。。
+        //     int i, s, r, c, cr; // idx size #red childCounts redChildCounts
+        //     long ls, lb, ll; 
+        //     Node [] n;
+        //     public Node(int idx, int c) {
+        //         this.i = idx; this.c = c; 
+        //         s = 1;
+        //         r = 0;
+        //         n = new Node [c];
+        //     }
+        // }
+        // Node buildNodeTree(int u) {
+        //     Node r = new Node(u, g[u].size());
+        //     // 【叶子节点】：先特殊处理
+        //     if (g[u].size() == 0) {
+        //         if (s[u] == 'R') {
+        //             r.r = r.cr = 1; // red
+        //             r.lb = 1;
+        //             r.ll = 1;
+        //             ttRedCost += 1;
+        //         }
+        //         System.out.println("r.i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ll: " + r.ll);
+        //         return r;
+        //     } //else {
+        //     long longestRedPathCntsLL = 0l;
+        //     int redChildCounts = 0;
+        //     for (int i = 0; i < g[u].size(); i++) {
+        //         int v = g[u].get(i);
+        //     // for (int v : g[u]) {
+        //         r.n[i] = buildNodeTree(v);
+        //         r.s += r.n[i].s; // 合并【儿子：子树的、大小 size】
+        //         r.r += r.n[i].r; // 合并【儿子：子树的、红节点的、总个数】
+        //         // ll: 不包括本节点的子树最长红路径长度  // <<<<<<<<<<<<<<<<<<<< 【TODO：】这个更新对吗？什么时候合并、本节点相关的路径？？？
+        //         longestRedPathCntsLL = Math.max(longestRedPathCntsLL, r.n[i].ll); // 不管 v 是不是红节点，因为不包括 v 节点的代价
+        //         // 合并【儿子：子树的、最长相连红节点的 path 里、节点总个数】 ls lb
+        //         if (s[u] == 'R' && s[v] == 'R') { // 父子都为红节点，当前路径最长红节点。。。
+        //             // if (r.n[i].lb > r.lb) { // 比最大的大
+        //             //     r.ls = r.lb;
+        //             //     r.lb = r.n[i].lb;
+        //             // } else if (r.n[i].lb == r.lb || r.n[i].lb > r.ls) { // 两条同样长、最大红路径
+        //             //     r.ls = r.n[i].lb;
+        //             // } // 其它：比第 2 当前最长红路径短，一定不会是全局最优解，不纪录不备案
+        //             if (r.n[i].ll > r.lb) { // 比最大的大
+        //                 r.ls = r.lb;
+        //                 r.lb = r.n[i].ll;
+        //             } else if (r.n[i].ll == r.lb || r.n[i].ll > r.ls) { // 两条同样长、最大红路径
+        //                 r.ls = r.n[i].ll;
+        //             } // 其它：比第 2 当前最长红路径短，一定不会是全局最优解，不纪录不备案
+        //         } else if (s[v] == 'R' || r.n[i].cr > 0) {
+        //             redChildCounts++;
+        //             if (r.n[i].cr > 0) {
+        //                 r.cr ++;
+        //                 if (r.n[i].ll > r.ll) {
+        //                     // r.ls = r.lb;
+        //                     // r.lb = r.n[i].lb;
+        //                     r.ll = r.n[i].ll;
+        //                 }
+        //                 // else if (r.n[i].ll == r.lb || r.n[i].ll > r.ls)
+        //                 //     r.ls = r.n[i].ll;
+        //             }
+        //         }
+        //     }
+        //     // }
+        //     r.cr = redChildCounts;
+        //     if (s[u] == 'R') {
+        //         r.r ++;
+        //         r.cr++;
+        //         // 红节点：全局总代价
+        //         ttRedCost += (long)r.s;
+        //         // 最重、次重臂：累加当前根要点代价
+        //         if (r.ls > 0 && r.lb > 0) {
+        //             r.ls += r.s;
+        //             r.lb += r.s;
+        //             // r.ls += 1;
+        //             // r.lb += 1;
+        //             // ll: 更新当前（根节点左右臂、子树全局最重代价）
+        //             if (r.ls + r.lb - r.s > longestRedPathCntsLL)
+        //                 longestRedPathCntsLL = r.ls + r.lb - r.s;
+        //         // } else if (r.lb > 0) {
+        //         } else {
+        //             r.lb += r.s;
+        //             r.ll = Math.max(r.ll, r.lb); // <<<<<<<<<<<<<<<<<<<< 感觉笨宝妹现在脑袋已经傻掉了不动了。。。
+        //             if (r.lb > longestRedPathCntsLL)
+        //                 longestRedPathCntsLL = r.lb;
+        //         }
+        //         System.out.println("r(R).i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls + " r.ll: " + r.ll);
+        //     } else {
+        //         // System.out.println("r.i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls);
+        //         System.out.println("r(B).i: " + r.i + " " + "r.cr: " + r.cr + " " + "r.ll: " + r.ll );
+        //         System.out.println();
+        //     }
+        //     r.ll = Math.max(r.ll, longestRedPathCntsLL);
+        //     System.out.println("r(Out).i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls + " r.ll: " + r.ll);
+        //     return r;
+        // }
+        // void dfs(int u, int p) {
+        //     if (p != -1)
+        //         g[u].remove((Integer)p);
+        //     for (int v : g[u])
+        //         dfs(v, u);
+        // }
 
-    
-       return minCost <= ttBlue2Red ? minCost : ttBlue2Red;
-        }
-        List<Integer> [] g;
-        // Set<Integer> [] g;
-        int n; char [] s;
-        long ttRedCost, ttBlue2Red; // totalRedCost
-        void dfsBlue2Red(Node r, Node p) {
-            // // 【根节点0: (蓝节点，子节点全蓝) 或是（红节点：子节点红节点 cr>=1）】当前节点不用管
-            // if (p == null && (s[r.i] == 'B' && r.cr == 0 || s[r.i] == 'R' && r.cr > 0)
-            //     // 【非根节点：】
-            //     || s[r.i] == 'B'  
-            //     || s[p.i] == 'R' && )
-            // 当前蓝节点，且需要连通
-            if (s[r.i] == 'B' && (p == null && r.cr > 1
-                                  || p != null && (s[p.i] == 'R' && r.cr > 0
-                                                   || r.cr > 1))) {
-                s[r.i] = 'R';
-                ttBlue2Red += r.s;
-            }
-            for (int i = 0; i < r.n.length; i++)
-                dfsBlue2Red(r.n[i], r);
-            // else if (s[r.i] == 'R') {
-            // }
-        }
-        public class Node {
-            // l: 包括本红节点的 longest continuous red path counts lsmallSec lbigFirstBigest ll: 不包括本节点的子树最长红路径长度
-            // 亲爱的表哥的活宝妹，还记得【有向树的、2 条最长次长路径、组合成的（树的最大走私跨度）吗】？？？
-            // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，这里的考量标准变了
-            // 不是【根节点、左右臂、最长次长】，而是【根节点。左右臂、最小代价、次小代价】。。。
-            // 亲爱的表哥的活宝妹，亲爱的表哥的活宝妹、笨宝妹，这里想反了
-            // 应该记：【根节点。左右臂、最大代价、次大代价】。。。
-            int i, s, r, c, cr; // idx size #red childCounts redChildCounts
-            long ls, lb, ll; 
-            Node [] n;
-            public Node(int idx, int c) {
-                this.i = idx; this.c = c; 
-                s = 1;
-                r = 0;
-                n = new Node [c];
-            }
-        }
-        Node buildNodeTree(int u) {
-            Node r = new Node(u, g[u].size());
-            // 【叶子节点】：先特殊处理
-            if (g[u].size() == 0) {
-                if (s[u] == 'R') {
-                    r.r = r.cr = 1; // red
-                    r.lb = 1;
-                    r.ll = 1;
-                    ttRedCost += 1;
-                }
-                System.out.println("r.i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ll: " + r.ll);
-                return r;
-            } //else {
-            long longestRedPathCntsLL = 0l;
-            int redChildCounts = 0;
-            for (int i = 0; i < g[u].size(); i++) {
-                int v = g[u].get(i);
-            // for (int v : g[u]) {
-                r.n[i] = buildNodeTree(v);
-                r.s += r.n[i].s; // 合并【儿子：子树的、大小 size】
-                r.r += r.n[i].r; // 合并【儿子：子树的、红节点的、总个数】
-                // ll: 不包括本节点的子树最长红路径长度  // <<<<<<<<<<<<<<<<<<<< 【TODO：】这个更新对吗？什么时候合并、本节点相关的路径？？？
-                longestRedPathCntsLL = Math.max(longestRedPathCntsLL, r.n[i].ll); // 不管 v 是不是红节点，因为不包括 v 节点的代价
-                // 合并【儿子：子树的、最长相连红节点的 path 里、节点总个数】 ls lb
-                if (s[u] == 'R' && s[v] == 'R') { // 父子都为红节点，当前路径最长红节点。。。
-                    // if (r.n[i].lb > r.lb) { // 比最大的大
-                    //     r.ls = r.lb;
-                    //     r.lb = r.n[i].lb;
-                    // } else if (r.n[i].lb == r.lb || r.n[i].lb > r.ls) { // 两条同样长、最大红路径
-                    //     r.ls = r.n[i].lb;
-                    // } // 其它：比第 2 当前最长红路径短，一定不会是全局最优解，不纪录不备案
-                    if (r.n[i].ll > r.lb) { // 比最大的大
-                        r.ls = r.lb;
-                        r.lb = r.n[i].ll;
-                    } else if (r.n[i].ll == r.lb || r.n[i].ll > r.ls) { // 两条同样长、最大红路径
-                        r.ls = r.n[i].ll;
-                    } // 其它：比第 2 当前最长红路径短，一定不会是全局最优解，不纪录不备案
-                } else if (s[v] == 'R' || r.n[i].cr > 0) {
-                    redChildCounts++;
-                    if (r.n[i].cr > 0) {
-                        r.cr ++;
-                        if (r.n[i].ll > r.ll) {
-                            // r.ls = r.lb;
-                            // r.lb = r.n[i].lb;
-                            r.ll = r.n[i].ll;
-                        }
-                        // else if (r.n[i].ll == r.lb || r.n[i].ll > r.ls)
-                        //     r.ls = r.n[i].ll;
-                    }
-                }
-            }
-            // }
-            r.cr = redChildCounts;
-            if (s[u] == 'R') {
-                r.r ++;
-                r.cr++;
-                // 红节点：全局总代价
-                ttRedCost += (long)r.s;
-                // 最重、次重臂：累加当前根要点代价
-                if (r.ls > 0 && r.lb > 0) {
-                    r.ls += r.s;
-                    r.lb += r.s;
-                    // r.ls += 1;
-                    // r.lb += 1;
-                    // ll: 更新当前（根节点左右臂、子树全局最重代价）
-                    if (r.ls + r.lb - r.s > longestRedPathCntsLL)
-                        longestRedPathCntsLL = r.ls + r.lb - r.s;
-                // } else if (r.lb > 0) {
-                } else {
-                    r.lb += r.s;
-                    r.ll = Math.max(r.ll, r.lb); // <<<<<<<<<<<<<<<<<<<< 感觉笨宝妹现在脑袋已经傻掉了不动了。。。
-                    if (r.lb > longestRedPathCntsLL)
-                        longestRedPathCntsLL = r.lb;
-                }
-                System.out.println("r(R).i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls + " r.ll: " + r.ll);
-            } else {
-                // System.out.println("r.i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls);
-                System.out.println("r(B).i: " + r.i + " " + "r.cr: " + r.cr + " " + "r.ll: " + r.ll );
-                System.out.println();
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // // 亲爱的表哥的活宝妹，这里不知道怎么统计个数了。。。 xyzabcuvw(xyzab)(abc=5)(bc-uvw)
+        // public long countValidSubstrings(String S) {
+        //     int n = S.length(); char [] s = S.toCharArray();
+        //     int i = 0, j = 0;
+        //     long f = 0;
+        //     int idx = S.indexOf("abc");
+        //     boolean once = false, p = false;
+        //     while (i < n && idx >= 0) {
+        //         if (!once)
+        //             once = true;
+        //         else if (!p)
+        //             p = true;
+        //         if (idx > 0)
+        //             f += (long)(idx-i) * (idx-i+1)/2 + (p ? 4l : 2l) * (idx-i) + (p ? 4 : 0);
+        //         f += 5l;
+        //         // p = idx+1; // <<<<<<<<<<<<<<<<<<<< prev
+        //         i = idx+3;
+        //         idx = S.substring(idx+3).indexOf("abc");
+        //         if (idx < 0) break;
+        //         idx += i;
+        //         System.out.println("i: " + i + " " + "idx: " + idx + " " + "f: " + f);
+        //     }
+        //     System.out.println("i: " + i + " " + "f: " + f);
+        //     if (i < n)
+        //         f += (long)(n-i) * (n-i+1)/2 + (once ? 2l * (n-i) : 0);
+        //     return f;
+        // }
 
-            }
-            r.ll = Math.max(r.ll, longestRedPathCntsLL);
-            System.out.println("r(Out).i: " + r.i + " " + "r.lb: " + r.lb + " " + "r.ls: " + r.ls + " r.ll: " + r.ll);
-            return r;
-        }
-        void dfs(int u, int p) {
-            if (p != -1)
-                g[u].remove((Integer)p);
-            for (int v : g[u])
-                dfs(v, u);
-        }        
-}    // 亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！ 
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public boolean canRemoveAll(int[] a, int[] b, int[] g) {
+        //     int m = g.length, n = a.length, max = Arrays.stream(a).max().getAsInt();
+        //     if (m < max) return false;
+        //     Deque<int> [] s = new ArrayDeque[max+1];
+        //     Arrays.setAll(s, z -> new ArrayDeque<>());
+        //     for (int i = 0; i < n; i++) {
+        //         int v = a[i];
+        //         s[v].offerLast(b[i]); // 放尾巴里
+        //     }
+        //     for (int i = 1; i <= max; i++) {
+        //         if (s[i].size() % g[i] != 0) return false;
+        //         List<Integer> l = s[i];
+        //         int k = 0, o = l.size(), j = o-1, v = g[i]-1;
+        //         boolean valid = true;
+        //         while (j >= 0) {
+        //             if (j == 0 && g[i] == 1) break;
+        //             else if (j == 0) return false;
+        //             k = j-1;
+        //             while (k >= 0 && l.get(k) == l.get(j) && v > 0) {
+        //                 --k;
+        //                 --v;
+        //             }
+        //             if (k < 0) return false;
+        //             // v == 0 // 【TODO：】不是得把【中间一段链条：去掉】吗？？？
+        //             l = 
+        //             j = k;
+        //         }
+        //     }
+        //     return true;
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // // 亲爱的表哥的活宝妹，晚餐胀傻了，脑袋不转，直接【暴力】
+        // public int countConsistent(int[] a) {
+        //     int n = a.length, f = 0, r = 0, min = 0;
+        //     // 【遍历：子数组的、左端点】
+        //     for (int i = 0; i < n; i++) {
+        //         f++;
+        //         r = min = a[i];
+        //         for (int j = i+1; j < n; j++) {
+        //             min = Math.min(min, a[j]);
+        //             r &= a[j];
+        //             if (r == min) f++;
+        //         }
+        //     }
+        //     return f;
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public class Node {
+        //     int i, v, s;
+        //     Node [] n;
+        //     public Node(int i, int v) {
+        //         this.v = v; this.i = i;
+        //         s = v;
+        //         n = null;
+        //     }
+        // }
+        // public int maxScore(int[] p, int[] a, int[] b) {
+        //     n = p.length; this.a = a; this.b = b; 
+        //     g = new ArrayList [n];
+        //     Arrays.setAll(g, z -> new ArrayList<>());
+        //     for (int i = 1; i < n; i++) 
+        //         g[p[i]].add(i);
+        //     Node r = buildNodeTree(0);
+        //     return r.s;
+        // }
+        // List<Integer> [] g; int [] a; int [] b;
+        // int n;
+        // Node buildNodeTree(int i) {
+        //     Node r = new Node(i, b[i]);
+        //     if (g[i].size() == 0) 
+        //         return r;
+        //     r.n = new Node [g[i].size()];
+        //     for (int j = 0; j < g[i].size(); j++) {
+        //         r.n[j] = buildNodeTree(g[i].get(j));
+        //         r.s += r.n[j].s;
+        //     }
+        //     // 【子数：Score 和，升序排序】
+        //     Arrays.sort(r.n, (x, y)->(x.s != y.s ? x.s - y.s : x.i - y.i));
+        //     if (a[i] == 1 || a[i] == 0 && r.n[0].s < 0)
+        //         r.s -= r.n[0].s;
+        //     return r;
+        // }        
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // // 感觉、这个，最基础、最基本的 min-max 的思路，会被亲爱的表哥的活宝妹，忘记干净了。。。
+        // // 那，亲爱的表哥的活宝妹，就只能先写个【记忆化深搜】了？？？亲爱的表哥的活宝妹，不知道哪里写错了，改天再接这里写。。。
+        // public long maxDifference(int[] a) {
+        //     n = a.length; this.a = a; 
+        //     f = new Long [n][2];
+        //     dfs(0, 0);
+        //     System.out.println("f.length: " + f.length);
+        //     for (int z = 0; z < f.length; ++z)
+        //         System.out.println(Arrays.toString(f[z]));
+        //     return f[0][0];
+        // }
+        // Long [][] f; int [] a;
+        // int n;
+        // long dfs(int i, int j) {
+        //     if (i >= n) return 0;
+        //     if (f[i][j] != null) return f[i][j];
+        //     long r = Long.MIN_VALUE / 2, rr = Long.MIN_VALUE / 2;
+        //     // 【只取：最左 1 个下标】
+        //     if (a[i] % 3 == 0)
+        //         r = Math.max(r, (long)a[i] - dfs(i+1, 1-j));
+        //     else r = Math.max(r, (long)a[i] + dfs(i+1, j));
+        //     // 【取：最左 2 个下标】
+        //     if (i < n-1) {
+        //         if ((a[i] + a[i+1]) % 3 == 0)
+        //             rr = Math.max(rr, (long)(a[i] + a[i+1]) - dfs(i+2, 1-j));
+        //         else rr = Math.max(rr, (long)(a[i] + a[i+1]) + dfs(i+2, j));
+        //     }
+        //     if (j == 0) 
+        //         f[i][j] = Math.max(r, rr);
+        //     else f[i][j] = Math.max(-1l * r, -1l * rr);
+        //     return f[i][j];
+        // }
+    }    // 亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！ 
     public static void main (String[] args) { 
         Solution s = new Solution (); 
-            
-        String a = "RRRBRRBB";
-        int [][] b = new int [][] {{1,2},{2,6},{1,5},{2,3},{3,4},{2,7},{0,1}};
 
-        long r = s.minCost(8, a, b);
+        int [] a = new int [] {3, 6, 4};
+
+        long r = s.maxDifference(a);
         System.out.println("r: " + r);
     }
 }
@@ -1008,6 +1152,24 @@ public class cmp {
 // TreeNode rr = new TreeNode(a[0]);
 // rr.buildTree(rr, a);
 // rr.levelPrintTree(rr);
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
