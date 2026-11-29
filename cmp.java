@@ -1136,13 +1136,254 @@ public class cmp {
         //     else f[i][j] = Math.max(-1l * r, -1l * rr);
         //     return f[i][j];
         // }
-    }    // 亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！ 
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public int countDominantElements(int[] a) {
+        //     int n = a.length, f = 0;
+        //     if (n == 1) return 1;
+        //     for (int i = 0; i < n; i++) {
+        //         if (i == 0 && a[i] >= a[i+1]) f++;
+        //         else if (i == n-1 && a[i] >= a[i-1]) f++;
+        //         else if (i > 0 && i < n-1 && 2 * a[i] >= a[i-1] + a[i+1]) f++;
+        //     }
+        //     return f;
+        // }
+
+    //     // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！
+    //     // 亲爱的表哥的活宝妹，没太仔细去想这个破烂题目，不知道，是否，思路哪里想得不对。。晚点儿再回来写这个破烂题目
+    //     public long minCost(int[] a) {
+    //         int n = a.length, min = Integer.MAX_VALUE;
+    //         long f = Long.MAX_VALUE;
+    //         for (int i = 1; i < n-1; i++)
+    //             min = Math.min(min, a[i]);
+    //         f = min * (long)(n-1);
+    //         System.out.println("f: " + f);
+
+    // int i = 1;
+    //         while (i < n && a[i] == a[i-1]) i++;
+    //         if (i > 1 && i < n)
+    //             f = Math.min(f, (n-1-(i-1)) * (long)a[i-1]);
+    //         System.out.println("f: " + f);
+    //         i = n-2;
+    //         while (i >= 0 && a[i] == a[i+1]) --i;
+    //         if (i < n-2 && i >= 0)
+    //             f = Math.min(f, (i+1) * a[i+1]);
+    //         System.out.println("f: " + f);
+    //         return f;
+    //     }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public long[] earliestActivationTimes(int n, int[][] egs, int [] a) {
+        //     this.n = n; this.a = a; 
+        //     g = new ArrayList [n];
+        //     Arrays.setAll(g, z -> new ArrayList<int []>());
+        //     // ins = new int [n];
+        //     for (int [] e : egs) {
+        //         int u = e[0], v = e[1], w = e[2];
+        //         g[u].add(new int [] {v, w});
+        //         // // 【TODO：】【BUG：】这里存在一个【BUG：】
+        //         // --a[v];
+        //     }
+        //     f = new long [n];
+        //     Arrays.fill(f, -1l);
+        //     vis = new boolean [n];
+        //     f[0] = 0; a[0] = 0;
+        //     dfs0(0, -1);
+        //     dfs(0, 0, -1);
+        //     for (int i = 1; i < n; i++)
+        //         if (a[i] > 0 && f[i] != -1l)
+        //             f[i] = -1l;
+        //     f[0] = 0;
+        //     return f;
+        // }
+        // List<int []> [] g;
+        // boolean [] vis;
+        // long [] f; 
+        // int n; int [] a;
+        // void dfs0(int u, int p) {
+        //     if (p != -1) a[u]--;
+        //     if (a[u] <= 0) {
+        //         if (vis[u]) return ;
+        //         vis[u] = true;
+        //         for (int [] e : g[u])
+        //             dfs0(e[0], u);
+        //     }
+        // }
+        // void dfs(int u, int t, int p) {
+        //     // if (vis[u] && a[u] == 0) return ;
+        //     // vis[u] = true;
+        //     // --a[u];
+        //     if (a[u] <= 0) {
+        //         f[u] = (f[u] == -1 ? t : (a[u] == 0 ? Math.max(f[u], t) : Math.min(f[u], t)));
+        //         System.out.println();
+        //         System.out.println("u: " + u + " " + "t: " + t + " p: " + p + " " + "f[u]: " + f[u]);
+        //         // 【叶子节点】
+        //         if (g[u].size() == 0 || vis[u]) 
+        //             return;
+        //         vis[u] = true;
+        //         for (int [] e : g[u]) {
+        //             int v = e[0], d = e[1];
+        //             dfs(v, t+d, u);
+        //         }
+        //     } else f[u] = (f[u] == -1 ? t : (a[u] < 0 ?  Math.min(f[u], t) : (a[u] == 0 ? Math.max(f[u], t) : -1)));
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public String[] assignUmbrella(int[] a) {
+        //     int n = a.length, l = 0, r = 0;;
+        //     String ali = "Alice", bob = "Bob", non = "None";
+        //     String [] f = new String [n];
+        //     for (int i = 0; i < n; i++) {
+        //         if (a[i] == 0) {
+        //             f[i] = non;
+        //             continue;
+        //         }
+        //         if (i < n-1 && a[i] == a[i+1]) {
+        //             if (l <= r) {
+        //                 f[i] = ali;
+        //                 l++;
+        //             } else {
+        //                 f[i] = bob;
+        //                 r++;
+        //             }
+        //         } else  {
+        //             f[i] = bob;
+        //             r++;
+        //         }
+        //     }
+        //     return f;
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public int minRange(int a, int b, int c) {
+        //     int [] f = new int [] {a, b, c};
+        //     Arrays.sort(f);
+        //     return Math.min(f[2]-f[0], f[1]);
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // public int findMirrorException(int[] a) {
+        //     int n = a.length;
+        //     Set<Integer> s = new HashSet<>(Arrays.stream(a).boxed().collect(Collectors.toList()));
+        //     for (int v : a) {
+        //         int r = Integer.parseInt(new StringBuilder(String.valueOf(v)).reverse().toString());
+        //         if (!s.contains(r)) return v;
+        //     }
+        //     return -1;
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // static final int mod = (int)1e9 + 7;
+        // public int countValidStrings(int n, int k) {
+        //     long [] f = new long [k+1]; // twoSix
+        //     long [] g = new long [k+1];// twoFive
+        //     f[0] = g[0] = 1;
+        //     for (int i = 1; i < k+1; i++) {
+        //         f[i] = f[i-1] * 26 % mod;
+        //         g[i] = g[i-1] * 25 % mod;
+        //     }
+        //     long r = f[k] * fastPow(g[k], (n- k)/k) % mod;
+        //     r = r * (g[n % k]) % mod;
+        //     return (int)r;
+        // }
+        // long fastPow(long base, long pow) {
+        //     long f = 1l;
+        //     while (pow > 0) {
+        //         if ((pow & 1) == 1)
+        //             f = (f * base) % mod;
+        //         pow >>= 1;
+        //         base = (base * base) % mod;
+        //     }
+        //     return f;
+        // }
+
+        // // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+        // // TLE TLE TLE
+        // public long maxRevenue(int[] a, int[] b, int d, int mul) {
+        //     int n = a.length, j = 0;
+        //     long [][] f = new long [n][3];
+        //     long [][] g = new long [n][2];
+        //     int [] l = new int [n], r = new int [n];
+        //     int [] ll = new int [n], rr = new int [n];
+        //     Arrays.fill(l, -1); Arrays.fill(ll, -1);
+        //     for (int i = 1; i < n; i++) {
+        //         if (a[i] - a[i-1] >= d) l[i] = i-1;
+        //         else {
+        //             j = i-2;
+        //             while (j >= 0 && a[i] - a[j] < d) --j;
+        //             l[i] = j;
+        //         }
+        //         if (a[i] - a[i-1] >= 2 * d) ll[i] = i-1;
+        //         else {
+        //             j = i-2;
+        //             while (j >= 0 && a[i] - a[j] < 2 * d) --j;
+        //             ll[i] = j;
+        //         }
+        //     }
+        //     Arrays.fill(r, -1); Arrays.fill(rr, -1);
+        //     r[n-1] = rr[n-1] = n;
+        //     for (int i = n-2; i >= 0; i--) {
+        //         if (a[i+1] - a[i] >= d) r[i] = i+1;
+        //         else {
+        //             j = i+2;
+        //             while (j < n && a[j] - a[i] < d) ++j;
+        //             r[i] = j;
+        //         }
+        //         if (a[i+1] - a[i] >= 2 * d) rr[i] = i+1;
+        //         else {
+        //             j = i+2;
+        //             while (j < n && a[j] - a[i] < 2 * d) ++j;
+        //             rr[i] = j;
+        //         }
+        //     }
+        //     for (int i = 0; i < n; i++) {
+        //         if (i == 0) {
+        //             f[i][1] = (long)b[i];
+        //             continue;
+        //         }
+        //         f[i][0] = Math.max(f[i-1][0], f[i-1][1]);
+        //         f[i][1] = (long)b[i] + (l[i] == -1 ? 0 : Math.max(f[l[i]][0], f[l[i]][1])); 
+        //     }
+        //     for (int i = n-1; i >= 0; i--) {
+        //         if (i == n-1) {
+        //             g[i][1] = b[i];
+        //             continue;
+        //         }
+        //         g[i][0] = Math.max(g[i+1][0], g[i+1][1]);
+        //         g[i][1] = (long)b[i] + (r[i] == n ? 0 : Math.max(g[r[i]][0], g[r[i]][1]));
+        //     }
+        //     // 不建立大站，最大利润
+        //     long max = Math.max(f[n-1][0], f[n-1][1]);
+        //     // 遍历：【当前下标 i 建立大站】可能的最大利润
+        //     // 【TODO：】感觉几乎。。不需要遍历重复利润；如果利润单一。。能否只遍历几个？？
+        //     // 【TODO：】感觉这里涉及：把某个【普通站 ==> 改建成大站】的投资利润收获 Queue<Long> q = new PriorityQueue<>(); 相关的东西。。
+        //     for (int i = 0; i < n; i++) {
+        //         int ii = ll[i], jj = rr[i];
+        //         if (i == 0) {
+        //             f[i][2] = (long)b[i] * mul + (jj == n ? 0 : Math.max(g[jj][0], g[jj][1]));
+        //         } else if (i == n-1) {
+        //             f[i][2] = (long)b[i] * mul + (ii == -1 ? 0 : Math.max(f[ii][0], f[ii][1]));
+        //         } else 
+        //             f[i][2] =  (long)b[i] * mul
+        //                 + (ii == -1 ? 0 : Math.max(f[ii][0], f[ii][1]))
+        //                 + (jj == n ? 0 : Math.max(g[jj][0], g[jj][1]));
+        //     }
+        //     for (int i = 0; i < n; i++)
+        //         max = Math.max(max, f[i][2]);
+        //     return max;
+        // }
+        // 【亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹，就是一定要、一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+    }
+        // 亲爱的表哥的活宝妹，任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！ 
     public static void main (String[] args) { 
         Solution s = new Solution (); 
 
-        int [] a = new int [] {3, 6, 4};
+        int [] a = new int [] {1};
+    int [] b = new int [] {100000};
 
-        long r = s.maxDifference(a);
+        System.out.println(Arrays.toString(a));
+
+    long r = s.maxRevenue(a, b, 100000, 100000);
         System.out.println("r: " + r);
     }
 }
@@ -1152,6 +1393,17 @@ public class cmp {
 // TreeNode rr = new TreeNode(a[0]);
 // rr.buildTree(rr, a);
 // rr.levelPrintTree(rr);
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
+// 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
 // 【爱表哥，爱生活！！！任何时候，亲爱的表哥的活宝妹就是一定要,一定会嫁给活宝妹的亲爱的表哥！！！爱表哥，爱生活！！！】
